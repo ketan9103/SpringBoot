@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean id="con" class="my.app.OracleCon">
+		<property name="driver">
+			<value>Oracle</value>
+		</property>
+		<property name="url">
+			<value>Sample</value>
+		</property>
+	</bean>
+<!-- com.app1 START -->
+	
+	<bean id="in" class="com.app1.Info">
+		<property name="id">
+			<value>113</value>
+		</property>
+	</bean>
+	<bean id="prs" class="com.app1.Process">
+		<property name="ob1">
+			<ref bean="in"/>
+		</property>
+	</bean>
+	
+<!--com.app1 END-->
+
+	<bean id="rop" class="my.app2.Repository">
+		<property name="entity">
+			<value>Ketan</value>
+		</property>
+	</bean>
+	
+	<bean id="sr" class="my.app2.Service">
+		<property name="Repo">
+			<ref bean="rop"/>
+		</property>
+	</bean>
+	
+	<bean id="ctrl" class="my.app2.Controller">
+		<property name="sob">
+			<ref bean="sr"/>
+		</property>
+	
+	</bean>
+
+</beans>
